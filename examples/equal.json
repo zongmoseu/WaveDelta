@@ -1,0 +1,182 @@
+{
+  "format": "wavedelta/1",
+  "status": "PASS",
+  "sides": [
+    {
+      "file": "reference.vcd",
+      "scale_fs": "1000000",
+      "edges": 91,
+      "accepted": 40,
+      "skipped": 51,
+      "initializations": 1
+    },
+    {
+      "file": "stalls.vcd",
+      "scale_fs": "1000",
+      "edges": 91,
+      "accepted": 40,
+      "skipped": 51,
+      "initializations": 1
+    }
+  ],
+  "policy": {
+    "edge": "rising",
+    "sample": "pre",
+    "unknown": "strict",
+    "window": 4,
+    "key": [
+      "pc"
+    ],
+    "when": {
+      "valid": "1",
+      "ready": "1"
+    },
+    "paths": {
+      "clock": [
+        "retire.clk",
+        "retire.clk"
+      ],
+      "valid": [
+        "retire.valid",
+        "retire.valid"
+      ],
+      "ready": [
+        "retire.ready",
+        "retire.ready"
+      ],
+      "pc": [
+        "retire.pc",
+        "retire.pc"
+      ],
+      "rd": [
+        "retire.rd",
+        "retire.rd"
+      ],
+      "data": [
+        "retire.data",
+        "retire.data"
+      ]
+    }
+  },
+  "widths": {
+    "data": 16,
+    "rd": 3
+  },
+  "counts": {
+    "equal": 40,
+    "value": 0,
+    "missing": 0,
+    "extra": 0,
+    "key": 0
+  },
+  "alignment": {
+    "no_anchor": 0,
+    "ties": 0,
+    "ignored_bits": 0,
+    "compared_bits": 760
+  },
+  "total": 40,
+  "first": null,
+  "differences": 0,
+  "context": 3,
+  "omitted": 0,
+  "signals": {
+    "data": {
+      "count": 0,
+      "bits": {}
+    },
+    "rd": {
+      "count": 0,
+      "bits": {}
+    }
+  },
+  "rows": [
+    {
+      "index": 38,
+      "status": "equal",
+      "a": {
+        "n": 38,
+        "cycle": 41,
+        "fs": "405000000",
+        "key": [
+          "0000001001001010"
+        ],
+        "values": {
+          "data": "1110010000000011",
+          "rd": "101"
+        }
+      },
+      "b": {
+        "n": 38,
+        "cycle": 59,
+        "fs": "819000000",
+        "key": [
+          "0000001001001010"
+        ],
+        "values": {
+          "data": "1110010000000011",
+          "rd": "101"
+        }
+      },
+      "diff": {}
+    },
+    {
+      "index": 39,
+      "status": "equal",
+      "a": {
+        "n": 39,
+        "cycle": 42,
+        "fs": "415000000",
+        "key": [
+          "0000001001001100"
+        ],
+        "values": {
+          "data": "1111111000001010",
+          "rd": "110"
+        }
+      },
+      "b": {
+        "n": 39,
+        "cycle": 61,
+        "fs": "847000000",
+        "key": [
+          "0000001001001100"
+        ],
+        "values": {
+          "data": "1111111000001010",
+          "rd": "110"
+        }
+      },
+      "diff": {}
+    },
+    {
+      "index": 40,
+      "status": "equal",
+      "a": {
+        "n": 40,
+        "cycle": 43,
+        "fs": "425000000",
+        "key": [
+          "0000001001001110"
+        ],
+        "values": {
+          "data": "0001100000010001",
+          "rd": "111"
+        }
+      },
+      "b": {
+        "n": 40,
+        "cycle": 63,
+        "fs": "875000000",
+        "key": [
+          "0000001001001110"
+        ],
+        "values": {
+          "data": "0001100000010001",
+          "rd": "111"
+        }
+      },
+      "diff": {}
+    }
+  ]
+}

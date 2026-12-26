@@ -1,0 +1,141 @@
+<!doctype html>
+<!--
+/*@license*/
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+    />
+    <title>WaveDelta · 波形差异</title>
+    <style>
+      /*@css*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="11" fill="#5542d0" />
+            <path
+              d="M6 13h5V8h8v5h11M6 24h9v-5h8v5h7"
+              fill="none"
+              stroke="#fff"
+              stroke-width="2.3"
+            />
+          </svg>
+          WaveDelta
+        </div>
+        <span class="subtitle">波形对比</span><span class="grow"></span>
+        <select id="radix" aria-label="数值格式">
+          <option value="hex">HEX · 十六进制</option>
+          <option value="bin">BIN · 二进制</option>
+          <option value="udec">DEC · 无符号</option>
+          <option value="sdec">DEC · 有符号</option>
+        </select>
+        <button id="how">用法</button><button class="accent" id="load">打开报告</button
+        ><input type="file" accept=".json,application/json" id="file" hidden />
+      </div>
+    </header>
+    <main class="wrap">
+      <p id="error" role="alert" hidden></p>
+      <section class="title">
+        <div>
+          <div class="eyebrow" id="eyebrow"></div>
+          <h1 id="headline"></h1>
+          <div id="subtitle"></div>
+        </div>
+        <div class="stats" id="stats"></div>
+      </section>
+      <p id="notes" hidden></p>
+      <section class="track card">
+        <div class="between">
+          <strong>事务分布</strong><span id="caption"></span><span class="grow"></span>
+          <div class="key">
+            <i class="equal"></i>一致<i class="value"></i>数值<i class="missing"></i>漏项<i
+              class="extra"
+            ></i
+            >多项<i class="order"></i>顺序<i class="gap"></i>未收录
+          </div>
+        </div>
+        <canvas id="timeline" height="53" aria-label="点击已记录的步骤查看两侧的数据"></canvas>
+      </section>
+      <div class="grid">
+        <aside class="card">
+          <div class="heading">
+            <h2>差异列表</h2>
+            <div class="grow"></div>
+            <button id="prev" aria-label="上一个差异">↑</button
+            ><button id="next" aria-label="下一个差异">↓</button>
+          </div>
+          <div id="list"></div>
+        </aside>
+        <article class="card" id="inspector">
+          <div class="heading">
+            <h2 id="rowtitle"></h2>
+            <span id="kind"></span>
+            <div class="grow"></div>
+            <span class="mono" id="identity"></span>
+          </div>
+          <div class="sides" id="sides"></div>
+          <div class="fieldhead">
+            <strong>逐位对照</strong
+            ><select id="field" aria-label="选择信号"></select
+            ><span class="grow"></span><span id="bitnote"></span>
+          </div>
+          <div class="overflow"><div id="bits"></div></div>
+          <div id="reason"></div>
+        </article>
+      </div>
+      <section class="card context">
+        <div class="heading">
+          <h2>附近的事务</h2>
+          <span id="interval"></span>
+          <div class="grow"></div>
+          <button id="export">导出片段 ↓</button>
+        </div>
+        <div class="overflow">
+          <table>
+            <thead id="header"></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <details class="card">
+        <summary>采样规则与统计</summary>
+        <div id="policy"></div>
+      </details>
+      <footer>WaveDelta 0.1 · 离线报告。横轴为对齐行号，时间为各自 VCD 的仿真时刻。</footer>
+    </main>
+    <dialog id="help">
+      <form method="dialog"><button>关闭</button></form>
+      <h2>如何生成自己的报告</h2>
+      <p>
+        在源码目录安装依赖，参考 <code>examples/retire.json</code> 选择时钟、比较信号和有效条件。
+      </p>
+      <pre>
+python -m pip install -r requirements.txt
+python -m wavedelta inspect a.vcd
+python -m wavedelta compare a.vcd b.vcd --spec spec.json --json report.json --html report.html</pre
+      >
+      <p>
+        直接打开生成的 HTML，或在本页载入 report.json。方向键 ↑ ↓
+        跳到相邻差异。红色高亮标出不同的位，位 0 总是 VCD 值最右边的一位。
+      </p>
+      <p>
+        pre 按沿前电平判定握手，post
+        取同一时戳内所有变化结束后的电平。对齐使用有限长度的向前查找，重复键可能存在多种解释。空白时间段未写入报告，请结合原始波形判断。
+      </p>
+    </dialog>
+    <script id="report" type="application/json">
+      /*@data*/
+    </script>
+    <script>
+      /*@js*/
+    </script>
+  </body>
+</html>

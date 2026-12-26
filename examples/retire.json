@@ -1,0 +1,15 @@
+{
+  "signals": {
+    "clock": "retire.clk",
+    "valid": "retire.valid",
+    "ready": "retire.ready",
+    "pc": "retire.pc",
+    "rd": "retire.rd",
+    "data": "retire.data"
+  },
+  "sample": "pre",
+  "when": {"valid": "1", "ready": "1"},
+  "key": ["pc"],
+  "check": ["data", "rd"],
+  "window": 4
+}

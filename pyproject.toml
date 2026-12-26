@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wavedelta"
+version = "0.1.0"
+description = "Explain the first transaction-level difference in pairs of VCD waveforms"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file="LICENSE"}
+dependencies = ["pyvcd==0.5.3"]
+
+[project.scripts]
+wavedelta = "wavedelta.__main__:main"
+
+[tool.setuptools]
+packages = ["wavedelta"]
+license-files = ["LICENSE"]
+
+[tool.setuptools.package-data]
+wavedelta = ["assets/*"]
